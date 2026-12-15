@@ -79,7 +79,7 @@ export default function StartPage() {
   return (
     <>
       <Background
-        showImage={appState?.background?.showImage}
+        showImage={appState?.background?.showImage ?? true}
         image={appState?.background?.image}
         color={appState?.background?.color}
       />
@@ -143,6 +143,8 @@ export default function StartPage() {
               size={appState?.clock?.size}
               links={appState?.links}
               selectedGroup={activeGroup}
+              openInNewTab={appState.openInNewTab ?? true}
+              faviconSource={appState.faviconSource ?? "https://www.google.com/s2/favicons?domain="}
               setShowNewLink={setShowNewLink}
               setLinkToEdit={setLinkToEdit}
             />
