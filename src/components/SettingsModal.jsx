@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import FormField from "./FormField";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { t } from "../translations";
 
 const STORAGE_KEY = "startpage";
@@ -47,37 +47,36 @@ const getInitialSettings = () => {
   }
 };
 
-export default function SettingsModal({
-  lang,
-  showSettings,
-  setShowSettings,
-}) {
+export default function SettingsModal({ lang, showSettings, setShowSettings }) {
   const [activeTab, setActiveTab] = useState("background");
 
-  const { register, watch, setValue, reset } = useForm({
+  const { register, control, setValue, reset } = useForm({
     defaultValues: getInitialSettings(),
   });
 
+  const formValues = useWatch({ control });
+
   // Valores observados para UI reactiva
-  const showImage = watch("background.showImage");
-  const imageUrl = watch("background.image");
-  const bgColor = watch("background.color");
-  const clockSeconds = watch("clock.seconds");
-  const openInNewTab = watch("openInNewTab");
-  const credit = watch("credit");
+  const showImage = formValues?.background?.showImage ?? true;
+  const imageUrl = formValues?.background?.image ?? "";
+  const bgColor = formValues?.background?.color ?? "#737373";
+  const clockSeconds = formValues?.clock?.seconds ?? true;
+  const openInNewTab = formValues?.openInNewTab ?? true;
+  const credit = formValues?.credit ?? true;
 
   // Auto-guardado cada vez que cambia cualquier campo
   useEffect(() => {
-    const subscription = watch((formData) => {
-      const existingData = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "{}",
-      );
-      const updatedState = { ...existingData, ...formData };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedState));
-      window.dispatchEvent(new Event("storage"));
-    });
-    return () => subscription.unsubscribe();
-  }, [watch]);
+    if (!formValues) return;
+    const existingData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const updatedState = {
+      ...existingData,
+      ...formValues,
+      background: { ...existingData.background, ...formValues.background },
+      clock: { ...existingData.clock, ...formValues.clock },
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedState));
+    window.dispatchEvent(new Event("storage"));
+  }, [formValues]);
 
   const handleLocalImage = (e) => {
     const file = e.target.files?.[0];
@@ -375,7 +374,10 @@ export default function SettingsModal({
                   options={[
                     {
                       value: "google",
-                      label: t(lang, "settings.links.faviconProvider.options.google"),
+                      label: t(
+                        lang,
+                        "settings.links.faviconProvider.options.google",
+                      ),
                     },
                     {
                       value: "duckduckgo",
@@ -386,11 +388,17 @@ export default function SettingsModal({
                     },
                     {
                       value: "iconhorse",
-                      label: t(lang, "settings.links.faviconProvider.options.iconhorse"),
+                      label: t(
+                        lang,
+                        "settings.links.faviconProvider.options.iconhorse",
+                      ),
                     },
                     {
                       value: "yandex",
-                      label: t(lang, "settings.links.faviconProvider.options.yandex"),
+                      label: t(
+                        lang,
+                        "settings.links.faviconProvider.options.yandex",
+                      ),
                     },
                   ]}
                   {...register("faviconSource")}
