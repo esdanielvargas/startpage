@@ -11,6 +11,7 @@ export default function LinkGrid({
   groups = [],
   links = [],
   selectedGroup,
+  openInNewTab = true,
   setShowNewLink,
   setLinkToEdit,
 }) {
@@ -203,8 +204,8 @@ export default function LinkGrid({
             >
               <a
                 href={formatUrl(item.url)}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={openInNewTab ? "_blank" : "_self"}
+                rel={openInNewTab ? "noopener noreferrer" : undefined}
                 draggable={false}
                 className="w-full h-full min-w-20 min-h-20 py-5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-neutral-950/50 hover:bg-neutral-900/50 backdrop-blur-sm text-white cursor-pointer transition-colors select-none"
                 title={item.title}
