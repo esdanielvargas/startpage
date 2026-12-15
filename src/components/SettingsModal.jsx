@@ -225,7 +225,7 @@ export default function SettingsModal({
                   boolean
                   value={showImage}
                   onClick={() =>
-                    setValue("settings.background.showImage", !showImage, {
+                    setValue("background.showImage", !showImage, {
                       shouldDirty: true,
                     })
                   }
@@ -276,7 +276,7 @@ export default function SettingsModal({
                         type="button"
                         title={preset.name}
                         onClick={() =>
-                          setValue("settings.background.color", preset.value, {
+                          setValue("background.color", preset.value, {
                             shouldDirty: true,
                           })
                         }
@@ -292,7 +292,7 @@ export default function SettingsModal({
                       type="color"
                       value={bgColor || "#737373"}
                       onChange={(e) =>
-                        setValue("settings.background.color", e.target.value, {
+                        setValue("background.color", e.target.value, {
                           shouldDirty: true,
                         })
                       }
@@ -314,7 +314,7 @@ export default function SettingsModal({
                   boolean
                   value={clockSeconds}
                   onClick={() =>
-                    setValue("settings.clock.seconds", !clockSeconds, {
+                    setValue("clock.seconds", !clockSeconds, {
                       shouldDirty: true,
                     })
                   }
