@@ -239,7 +239,7 @@ export default function SettingsModal({ lang, showSettings, setShowSettings }) {
                       src={imageUrl}
                       link={true}
                       placeholder="https://cdn.domain.com/images/image.webp"
-                      {...register("settings.background.image")}
+                      {...register("background.image")}
                     />
                   )}
 
